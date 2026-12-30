@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { ConfigProvider } from "antd";
 import { ToastContainer } from "react-toastify";
-import App from "./App";
+import App from "./App.jsx";
 import "antd/dist/reset.css";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles.css";
