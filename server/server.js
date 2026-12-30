@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const OpenAI = require("openai");
@@ -11,8 +10,16 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
-// Initialize Firebase Admin
-const serviceAccount = require("./serviceAccountKey.json");
+const fs = require("fs");
+const path = require("path");
+
+const secretPath = "/etc/secrets/serviceAccountKey.json";
+
+const serviceAccountPath = fs.existsSync(secretPath)
+  ? secretPath
+  : path.join(__dirname, "serviceAccountKey.json");
+
+const serviceAccount = require(serviceAccountPath);
 
 initializeApp({
   credential: cert(serviceAccount),
@@ -124,7 +131,7 @@ app.post("/api/chat", verifyUser, async (req, res) => {
           .filter(
             (item) =>
               ["user", "assistant"].includes(item.role) &&
-              typeof item.content === "string"
+              typeof item.content === "string",
           )
           .slice(-10)
           .map((item) => ({
