@@ -184,7 +184,7 @@ export default function Dashboard({ user }) {
       const token = await user.getIdToken();
 
       const response = await fetch(
-        "http://localhost:5000/api/insights",
+        "https://fintrackr-ai-backend.onrender.com/api/insights",
         {
           method: "POST",
           headers: {
